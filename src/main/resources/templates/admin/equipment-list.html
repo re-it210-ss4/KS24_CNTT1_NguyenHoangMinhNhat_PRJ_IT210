@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý Thiết bị - Admin</title>
+    <link class="text-decoration-none" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-danger fw-bold">QUẢN LÝ DANH MỤC THIẾT BỊ</h2>
+        <a th:href="@{/}" class="btn btn-secondary btn-sm">Trang chủ</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card p-4 shadow-sm border-0">
+                <h5 class="fw-bold text-primary mb-3"
+                    th:text="${equipment.id == null ? 'Thêm Thiết bị Mới' : 'Cập nhật Thiết bị'}"></h5>
+
+                <form th:action="@{/admin/equipments/save}" th:object="${equipment}" method="post">
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Tên thiết bị / Tài liệu</label>
+                        <input type="text" th:field="*{name}" class="form-control" placeholder="VD: Kính hiển vi Quang học" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tổng số lượng nhập kho</label>
+                        <input type="number" th:field="*{quantityTotal}" class="form-control" min="0" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Mô tả chi tiết kỹ thuật</label>
+                        <textarea th:field="*{description}" class="form-control" rows="3" placeholder="Thông số hoặc hướng dẫn sử dụng..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-2">Lưu</button>
+                    <a th:if="${equipment.id != null}" th:href="@{/admin/equipments}" class="btn btn-light w-100">Hủy</a>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card p-4 shadow-sm border-0">
+                <h5 class="fw-bold text-secondary mb-3">Danh sách thiết bị trong kho</h5>
+                <table class="table table-hover align-middle">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên thiết bị</th>
+                        <th>Tổng kho</th>
+                        <th>Khả dụng</th>
+                        <th class="text-center">Hành động</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="eq : ${equipments}">
+                        <td th:text="${eq.id}"></td>
+                        <td>
+                            <strong class="text-dark" th:text="${eq.name}"></strong><br>
+                            <small class="text-muted" th:text="${eq.description}"></small>
+                        </td>
+                        <td th:text="${eq.quantityTotal}"></td>
+                        <td>
+                                <span th:text="${eq.quantityAvailable}"
+                                      th:class="${eq.quantityAvailable > 0 ? 'badge bg-success' : 'badge bg-danger'}"></span>
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <a th:href="@{'/admin/equipments/edit/' + ${eq.id}}" class="btn btn-warning btn-sm">Sửa</a>
+
+                                <form th:action="@{'/admin/equipments/delete/' + ${eq.id}}" method="post"
+                                      onsubmit="return confirm('Bạn chắc chắn muốn xóa thiết bị này khỏi kho?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr th:if="${equipments.isEmpty()}">
+                        <td colspan="5" class="text-center text-muted py-4">Chưa có thiết bị nào trong kho. Hãy thêm thiết bị ở form bên cạnh!</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

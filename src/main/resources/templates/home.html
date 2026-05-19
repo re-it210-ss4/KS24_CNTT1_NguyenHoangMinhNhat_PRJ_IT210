@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"> <head>
+    <meta charset="UTF-8">
+    <title>Trang chủ - Smart Academic Platform</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success" th:href="@{/}">SMART ACADEMIC</a>
+        <div class="d-flex align-items-center">
+
+            <div sec:authorize="isAuthenticated()" class="d-flex align-items-center text-white">
+                <span class="me-3">Xin chào, <strong class="text-warning" sec:authentication="name">User</strong>!</span>
+                <a th:href="@{/logout}" class="btn btn-outline-danger btn-sm">Đăng xuất</a>
+            </div>
+
+            <div sec:authorize="isAnonymous()">
+                <a th:href="@{/auth/login}" class="btn btn-outline-success btn-sm me-2">Đăng nhập</a>
+                <a th:href="@{/auth/register}" class="btn btn-success btn-sm">Đăng ký</a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="p-5 mb-4 bg-white rounded-3 shadow-sm border">
+        <div class="container-fluid py-2">
+            <h1 class="display-5 fw-bold text-primary">Hệ thống Hỗ trợ Học thuật & Quản lý Lab</h1>
+            <p class="col-md-8 fs-4 text-muted">Nền tảng tối ưu hóa quy trình đặt lịch cố vấn học tập (Mentoring) và quản lý, cấp phát thiết bị thực hành dành cho Sinh viên và Giảng viên.</p>
+            <hr class="my-4">
+
+            <div sec:authorize="hasAnyAuthority('ADMIN', 'ROLE_ADMIN')" class="mt-4">
+                <h4 class="text-danger fw-bold">Khu vực Quản trị viên (Admin Workspace)</h4>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-4">
+                        <div class="card p-3 border-danger h-100">
+                            <h5>Quản lý Thiết bị</h5>
+                            <p class="text-muted small">Thêm, sửa, xóa danh mục trang thiết bị vật tư và tài liệu phòng Lab.</p>
+                            <a th:href="@{/admin/equipments}" class="btn btn-danger btn-sm mt-auto">Truy cập phân hệ</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-3 border-danger h-100">
+                            <h5>Duyệt Phiếu mượn</h5>
+                            <p class="text-muted small">Kiểm tra tồn kho và phê duyệt xuất kho thiết bị thực hành cho sinh viên.</p>
+                            <a th:href="@{/admin/borrowing}" class="btn btn-outline-danger btn-sm mt-auto">Xem danh sách chờ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div sec:authorize="hasAnyAuthority('LECTURER', 'ROLE_LECTURER')" class="mt-4">
+                <h4 class="text-warning fw-bold">Khu vực Giảng viên (Lecturer Workspace)</h4>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-4">
+                        <div class="card p-3 border-warning h-100">
+                            <h5>Lịch hẹn tư vấn</h5>
+                            <p class="text-muted small">Xem các ca yêu cầu mentoring của sinh viên, nhập đánh giá và chỉ định cấp phát thiết bị.</p>
+                            <a th:href="@{/lecturer/sessions}" class="btn btn-warning btn-sm mt-auto">Xem lịch hẹn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div sec:authorize="hasAnyAuthority('STUDENT', 'ROLE_STUDENT')" class="mt-4">
+                <h4 class="text-success fw-bold">Khu vực Sinh viên (Student Workspace)</h4>
+                <div class="row g-3 mt-1">
+                    <div class="col-md-4">
+                        <div class="card p-3 border-success h-100">
+                            <h5>Đặt lịch cố vấn</h5>
+                            <p class="text-muted small">Chủ động tìm kiếm Giảng viên theo Khoa/Ngành và đăng ký khung giờ tư vấn học thuật.</p>
+                            <a th:href="@{/student/mentoring/book}" class="btn btn-success btn-sm mt-auto">Đặt lịch ngay</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card p-3 border-success h-100">
+                            <h5>Hồ sơ học thuật liên kết</h5>
+                            <p class="text-muted small">Tra cứu lịch sử các lần tư vấn, xem điểm đánh giá năng lực và trạng thái các thiết bị đã mượn.</p>
+                            <a th:href="@{/student/academic-history}" class="btn btn-outline-success btn-sm mt-auto">Xem hồ sơ lịch sử</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

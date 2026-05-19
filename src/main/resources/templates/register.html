@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký tài khoản Sinh viên</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light d-flex align-items-center" style="height: 100vh;">
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card p-4 shadow-sm">
+                <h3 class="text-center mb-4 text-success">ĐĂNG KÝ SINH VIÊN</h3>
+
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <form th:action="@{/auth/register/save}" th:object="${user}" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Họ và tên</label>
+                        <input type="text" th:field="*{fullName}" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mã số sinh viên (MSSV)</label>
+                        <input type="text" th:field="*{studentId}" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Số điện thoại</label>
+                        <input type="text" th:field="*{phone}" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" th:field="*{email}" class="form-control" placeholder="sv@school.edu" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <input type="password" th:field="*{password}" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 mb-3">Tạo tài khoản</button>
+                </form>
+
+                <div class="text-center">
+                    <span class="text-muted">Đã có tài khoản? </span>
+                    <a th:href="@{/auth/login}" class="text-decoration-none text-success">Đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

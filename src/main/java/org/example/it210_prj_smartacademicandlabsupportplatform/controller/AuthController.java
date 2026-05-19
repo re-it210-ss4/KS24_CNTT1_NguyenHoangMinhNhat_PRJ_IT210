@@ -16,7 +16,6 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    // Sử dụng Constructor Injection chuẩn theo style của bạn
     public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
@@ -32,13 +31,12 @@ public class AuthController {
     @GetMapping("/register")
     public String registerPage(Model model) {
         model.addAttribute("user", new User());
-        return "register"; // Trỏ đến file templates/register.html
+        return "register";
     }
 
     // 3. Đăng ký Sinh viên
     @PostMapping("/register/save")
     public String registerSave(@ModelAttribute("user") User user, RedirectAttributes ra) {
-        // Kiểm tra xem email đã được đăng ký chưa
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
             ra.addFlashAttribute("error", "Email này đã được sử dụng trong hệ thống!");
             return "redirect:/auth/register";
@@ -53,9 +51,9 @@ public class AuthController {
         return "redirect:/auth/login";
     }
 
-    // 4. Hiển thị trang báo lỗi không đủ quyền truy cập (CORE-02)
+    // 4. lỗi không đủ quyền truy cập
     @GetMapping("/access-denied")
     public String accessDenied() {
-        return "access-denied"; // Trỏ đến file templates/access-denied.html
+        return "access-denied";
     }
 }

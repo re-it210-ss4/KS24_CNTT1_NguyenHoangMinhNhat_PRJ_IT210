@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt lịch hẹn cố vấn học tập</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm border-0">
+                <h3 class="text-center text-success fw-bold mb-4">ĐĂNG KÝ LỊCH CỐ VẤN</h3>
+
+                <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                <form th:action="@{/student/mentoring/book/save}" method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Chọn Giảng viên / Mentor hướng dẫn</label>
+                        <select name="lecturerId" class="form-select" required>
+                            <option value="">-- Vui lòng chọn giảng viên --</option>
+                            <option th:each="lec : ${lecturers}"
+                                    th:value="${lec.id}"
+                                    th:text="${lec.fullName + ' - Khoa: ' + lec.department.name + ' (' + lec.specialization + ')'}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Thời gian bắt đầu</label>
+                        <input type="datetime-local" name="startTime" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Thời gian kết thúc</label>
+                        <input type="datetime-local" name="endTime" class="form-control" required>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-success flex-grow-1">Xác nhận</button>
+                        <a th:href="@{/}" class="btn btn-secondary">Hủy bỏ</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -54,6 +54,22 @@ public class DataInitializer {
                 userRepository.save(admin);
                 System.out.println("tài khoản Admin mặc định (tk: admin@school.edu / mk: admin123)");
             }
+
+            // Chèn 1 Giảng viên mẫu
+            String lecturerEmail = "giangvien@school.edu";
+            if (userRepository.findByEmail(lecturerEmail).isEmpty()) {
+                User lecturer = new User();
+                lecturer.setEmail(lecturerEmail);
+                lecturer.setPassword(passwordEncoder.encode("123456"));
+                lecturer.setRole(Role.LECTURER);
+                lecturer.setFullName("Thầy Nguyễn Văn Bình");
+                lecturer.setPhone("0987654321");
+                lecturer.setDepartment(departmentRepository.findAll().get(0));
+                lecturer.setSpecialization("Trí tuệ nhân tạo & Kỹ thuật phần mềm");
+                userRepository.save(lecturer);
+            }
         };
     }
+
+
 }
