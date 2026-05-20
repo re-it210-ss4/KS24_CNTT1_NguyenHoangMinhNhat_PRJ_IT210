@@ -6,7 +6,8 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class EquipmentBorrowRequest {
-    private Long equipmentId;
+public class EquipmentBorrowDetailDTO {
+    private String equipmentName;
     private Integer quantity;
+    private String borrowStatus;
 }

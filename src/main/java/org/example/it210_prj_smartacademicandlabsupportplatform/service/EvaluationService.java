@@ -1,6 +1,6 @@
 package org.example.it210_prj_smartacademicandlabsupportplatform.service;
 
-import org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.EquipmentBorrowRequest;
+import org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.EquipmentBorrowRequestDTO;
 import org.example.it210_prj_smartacademicandlabsupportplatform.model.entity.*;
 import org.example.it210_prj_smartacademicandlabsupportplatform.repository.*;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,7 @@ public class EvaluationService {
 
     @Transactional
     public void evaluateAndAssignEquipments(Long sessionId, Integer rating, String comments,
-                                            List<EquipmentBorrowRequest> itemRequests) {
+                                            List<EquipmentBorrowRequestDTO> itemRequests) {
 
         // Tìm và kiểm tra ca tư vấn
         MentoringSession session = sessionRepository.findById(sessionId)
@@ -56,7 +56,7 @@ public class EvaluationService {
             record.setCreatedAt(LocalDateTime.now());
 
             List<BorrowingDetail> details = new ArrayList<>();
-            for (EquipmentBorrowRequest req : itemRequests) {
+            for (EquipmentBorrowRequestDTO req : itemRequests) {
                 // Kiểm tra xem ID thiết bị có tồn tại trong kho không
                 Equipment eq = equipmentRepository.findById(req.getEquipmentId())
                         .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy vật tư có ID: " + req.getEquipmentId()));

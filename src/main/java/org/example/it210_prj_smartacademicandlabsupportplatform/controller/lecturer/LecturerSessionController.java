@@ -1,12 +1,12 @@
 package org.example.it210_prj_smartacademicandlabsupportplatform.controller.lecturer;
 
+import org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.EquipmentBorrowRequestDTO;
 import org.example.it210_prj_smartacademicandlabsupportplatform.model.entity.MentoringSession;
 import org.example.it210_prj_smartacademicandlabsupportplatform.model.entity.User;
 import org.example.it210_prj_smartacademicandlabsupportplatform.repository.EquipmentRepository;
 import org.example.it210_prj_smartacademicandlabsupportplatform.repository.MentoringSessionRepository;
 import org.example.it210_prj_smartacademicandlabsupportplatform.repository.UserRepository;
 import org.example.it210_prj_smartacademicandlabsupportplatform.service.EvaluationService;
-import org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.EquipmentBorrowRequest;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
@@ -14,7 +14,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -58,7 +57,7 @@ public class LecturerSessionController {
         // 2. Nạp sẵn danh sách toàn bộ thiết bị trong kho vào DTO dưới dạng mặc định (số lượng = 0)
         List<org.example.it210_prj_smartacademicandlabsupportplatform.model.entity.Equipment> allEquipments = equipmentRepository.findAll();
         for (org.example.it210_prj_smartacademicandlabsupportplatform.model.entity.Equipment eq : allEquipments) {
-            formDTO.getSelectedItems().add(new org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.EquipmentBorrowRequest(eq.getId(), 0));
+            formDTO.getSelectedItems().add(new EquipmentBorrowRequestDTO(eq.getId(), 0));
         }
 
         model.addAttribute("mentoringSession", session);
@@ -76,7 +75,7 @@ public class LecturerSessionController {
 
         try {
             // Lọc ra các dòng thiết bị được giảng viên nhập số lượng thực tế lớn hơn 0
-            List<org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.EquipmentBorrowRequest> validRequests = formDTO.getSelectedItems().stream()
+            List<EquipmentBorrowRequestDTO> validRequests = formDTO.getSelectedItems().stream()
                     .filter(item -> item.getQuantity() != null && item.getQuantity() > 0)
                     .toList();
 
