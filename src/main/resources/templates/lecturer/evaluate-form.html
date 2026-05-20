@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nhập đánh giá & Chỉ định cấp phát</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4 shadow-sm border-0">
+                <h3 class="text-warning fw-bold mb-4 text-center">ĐÁNH GIÁ & CHỈ ĐỊNH CẤP PHÁT</h3>
+
+                <div class="alert alert-info small">
+                    <strong>Sinh viên:</strong> <span th:text="${mentoringSession?.student?.fullName}"></span> |
+                    <strong>MSSV:</strong> <span th:text="${mentoringSession?.student?.studentId}"></span> <br>
+                    <strong>Khung giờ tư vấn:</strong> <span th:text="${#temporals.format(mentoringSession?.startTime, 'dd/MM/yyyy HH:mm')}"></span>
+                </div>
+
+                <form th:action="@{/lecturer/sessions/evaluate/save}" th:object="${evaluationForm}" method="post">
+                    <input type="hidden" th:field="*{sessionId}">
+
+                    <h5 class="fw-bold text-primary mb-3">1. Hồ sơ đánh giá năng lực học thuật</h5>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Điểm xếp hạng năng lực buổi học (1 - 5 Sao)</label>
+                        <select th:field="*{rating}" class="form-select" required>
+                            <option value="5">***** Xuất sắc</option>
+                            <option value="4">**** Tốt</option>
+                            <option value="3">*** Khá</option>
+                            <option value="2">** Trung bình</option>
+                            <option value="1">* Yếu</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Nhận xét chi tiết hướng nghiên cứu / Kiến thức hổng</label>
+                        <textarea th:field="*{comments}" class="form-control" rows="4" placeholder="Nhập lời khuyên hoặc kết quả buổi làm việc..." required></textarea>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="fw-bold text-danger mb-2">2. Chỉ định thiết bị / Tài liệu thực hành cần mượn</h5>
+                    <p class="text-muted small mb-3">Nhập số lượng đề xuất tương ứng cho sinh viên (Để bằng 0 nếu không cần mượn thiết bị này).</p>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered align-middle table-sm">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Tên thiết bị trong kho</th>
+                                <th width="30%">Số lượng cấp</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="item, iter : ${equipments}">
+                                <td>
+                                    <input type="hidden" th:field="*{selectedItems[__${iter.index}__].equipmentId}">
+                                    <span class="fw-bold" th:text="${item.name}"></span> <br>
+                                    <small class="text-muted">Còn sẵn trong kho: </small>
+                                    <small class="fw-bold text-success" th:text="${item.quantityAvailable}"></small>
+                                </td>
+                                <td>
+                                    <input type="number" th:field="*{selectedItems[__${iter.index}__].quantity}"
+                                           class="form-control form-control-sm" min="0" required>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning flex-grow-1 fw-bold text-white">Xác nhận hoàn thành buổi cố vấn</button>
+                        <a th:href="@{/lecturer/sessions}" class="btn btn-secondary">Hủy bỏ</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

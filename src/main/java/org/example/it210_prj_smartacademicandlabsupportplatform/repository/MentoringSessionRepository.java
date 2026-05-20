@@ -16,6 +16,8 @@ public interface MentoringSessionRepository extends JpaRepository<MentoringSessi
 
     // danh sách lịch hẹn lịch sử
     List<MentoringSession> findByStudentId(Long studentId);
+    // danh sách các ca tư vấn thuộc về một Giảng viên
+    List<MentoringSession> findByLecturerId(Long lecturerId);
 
     @Query("SELECT COUNT(s) FROM MentoringSession s WHERE s.lecturer.id = :lecturerId " +
             "AND s.status <> 'CANCELLED' " +
@@ -24,3 +26,5 @@ public interface MentoringSessionRepository extends JpaRepository<MentoringSessi
                                   @Param("start") LocalDateTime start,
                                   @Param("end") LocalDateTime end);
 }
+
+//phiên cố vấn ht

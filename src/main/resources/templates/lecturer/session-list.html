@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách lịch hẹn cố vấn</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-warning fw-bold">DANH SÁCH LỊCH HẸN</h2>
+        <a th:href="@{/}" class="btn btn-secondary btn-sm">Trang chủ</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="card p-4 shadow-sm border-0">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Tên Sinh viên</th>
+                <th>MSSV</th>
+                <th>Thời gian bắt đầu</th>
+                <th>Trạng thái</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${sessions}">
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.student.fullName}"></td>
+                <td th:text="${s.student.studentId}"></td>
+                <td th:text="${#temporals.format(s.startTime, 'dd/MM/yyyy HH:mm')}"></td>
+                <td>
+                    <span th:if="${s.status.name() == 'PENDING'}" class="badge bg-primary">Chờ tư vấn</span>
+                    <span th:if="${s.status.name() == 'CONFIRMED'}" class="badge bg-success">Đã đánh giá</span>
+                    <span th:if="${s.status.name() == 'CANCELLED'}" class="badge bg-secondary">Đã hủy</span>
+                </td>
+                <td class="text-center">
+                    <a th:if="${s.status.name() == 'PEND' || s.status.name() == 'PENDING'}"
+                       th:href="@{'/lecturer/sessions/evaluate/' + ${s.id}}"
+                       class="btn btn-warning btn-sm">Đánh giá & Cấp thiết bị</a>
+                    <span th:unless="${s.status.name() == 'PEND' || s.status.name() == 'PENDING'}" class="text-muted small">Hoàn thành</span>
+                </td>
+            </tr>
+            <tr th:if="${sessions.isEmpty()}">
+                <td colspan="6" class="text-center text-muted py-4">Hiện tại chưa có ca đăng ký cố vấn nào từ sinh viên.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
