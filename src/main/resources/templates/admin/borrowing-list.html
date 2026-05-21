@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Duyệt phiếu xuất kho - Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-danger fw-bold">DANH SÁCH CHỜ CẤP PHÁT THIẾT BỊ</h2>
+        <a th:href="@{/}" class="btn btn-secondary btn-sm">Quay lại Trang chủ</a>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card p-3 shadow-sm border-0 border-top border-danger border-4">
+
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Mã phiếu</th>
+                        <th>Thông tin Sinh viên</th>
+                        <th>Khung giờ tư vấn</th>
+                        <th width="35%">Danh sách thiết bị yêu cầu</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="record : ${records}">
+                        <td><strong class="text-danger" th:text="'#' + ${record.id}"></strong></td>
+                        <td>
+                            <span class="fw-bold" th:text="${record.session.student.fullName}"></span><br>
+                            <small class="text-muted" th:text="'MSSV: ' + ${record.session.student.studentId}"></small>
+                        </td>
+                        <td>
+                            <span th:text="${#temporals.format(record.session.startTime, 'dd/MM/yyyy HH:mm')}"></span>
+                        </td>
+                        <td>
+                            <ul class="list-unstyled mb-0">
+                                <li th:each="detail : ${record.details}" class="mb-1">
+                                    • <span th:text="${detail.equipment.name}"></span>
+                                    <strong class="text-primary" th:text="'(SL: ' + ${detail.quantity} + ')'"></strong>
+                                    <small class="text-danger fst-italic"
+                                           th:if="${detail.equipment.quantityAvailable < detail.quantity}">
+                                        [Kho không đủ: Chỉ còn <span th:text="${detail.equipment.quantityAvailable}"></span>]
+                                    </small>
+                                    <small class="text-success fst-italic"
+                                           th:unless="${detail.equipment.quantityAvailable < detail.quantity}">
+                                        [Kho còn đủ: <span th:text="${detail.equipment.quantityAvailable}"></span>]
+                                    </small>
+                                </li>
+                            </ul>
+                        </td>
+                        <td class="text-center">
+                            <form th:action="@{'/admin/borrowing/approve/' + ${record.id}}" method="post"
+                                  onsubmit="return confirm('Xác nhận xuất kho cho sinh viên này?')">
+                                <button type="submit" class="btn btn-danger btn-sm">Xác nhận xuất kho</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${records.isEmpty()}">
+                        <td colspan="5" class="text-center text-muted py-4">Hiện không có phiếu yêu cầu mượn thiết bị nào cần duyệt.</td>
+                    </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

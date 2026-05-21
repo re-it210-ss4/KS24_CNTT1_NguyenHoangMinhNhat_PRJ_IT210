@@ -34,7 +34,7 @@
                         <p class="mb-0 text-muted fst-italic" th:text="'&quot;' + ${record.evaluationComments} + '&quot;'"></p>
                     </div>
 
-                    <div th:if="${!record.equipmentBorrowed.isEmpty()}">
+                    <div th:if="${record.equipmentBorrowed != null and !record.equipmentBorrowed.isEmpty()}">
                         <h6 class="fw-bold text-danger">Đề xuất mượn thiết bị:</h6>
                         <table class="table table-sm table-bordered">
                             <thead class="table-light">
@@ -45,14 +45,16 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr th:each="eq : ${record.equipmentBorrowed}">
-                                <td th:text="${eq.equipmentName}"></td>
-                                <td th:text="${eq.quantity}"></td>
+
+                            <tr th:each="equip : ${record.equipmentBorrowed}">
+                                <td th:text="${equip.equipmentName}"></td>
+                                <td th:text="${equip.quantity}"></td>
                                 <td>
-                                    <span class="badge bg-warning text-dark" th:if="${eq.borrowStatus == 'WAITING_ISSUE'}">Chờ cấp phát</span>
-                                    <span class="badge bg-success" th:if="${eq.borrowStatus == 'ISSUED'}">Đã cấp phát</span>
+                                    <span class="badge bg-warning text-dark" th:if="${equip.borrowStatus == 'WAITING_ISSUE'}">Chờ cấp phát</span>
+                                    <span class="badge bg-success" th:if="${equip.borrowStatus == 'ISSUED'}">Đã cấp phát</span>
                                 </td>
                             </tr>
+
                             </tbody>
                         </table>
                     </div>
@@ -61,7 +63,7 @@
             </div>
         </div>
 
-        <div th:if="${historyRecords.isEmpty()}" class="col-12 text-center text-muted py-5">
+        <div th:if="${historyRecords == null or historyRecords.isEmpty()}" class="col-12 text-center text-muted py-5">
             <h5>Bạn chưa có lịch sử tư vấn nào.</h5>
         </div>
     </div>

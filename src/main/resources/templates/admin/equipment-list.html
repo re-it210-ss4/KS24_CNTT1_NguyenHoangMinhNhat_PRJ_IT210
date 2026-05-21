@@ -60,29 +60,30 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr th:each="eq : ${equipments}">
-                        <td th:text="${eq.id}"></td>
+                    <tr th:each="item : ${equipments}">
+                        <td th:text="${item.id}"></td>
                         <td>
-                            <strong class="text-dark" th:text="${eq.name}"></strong><br>
-                            <small class="text-muted" th:text="${eq.description}"></small>
+                            <strong class="text-dark" th:text="${item.name}"></strong><br>
+                            <small class="text-muted" th:text="${item.description}"></small>
                         </td>
-                        <td th:text="${eq.quantityTotal}"></td>
+                        <td th:text="${item.quantityTotal}"></td>
                         <td>
-                                <span th:text="${eq.quantityAvailable}"
-                                      th:class="${eq.quantityAvailable > 0 ? 'badge bg-success' : 'badge bg-danger'}"></span>
+                            <span th:text="${item.quantityAvailable != null ? item.quantityAvailable : item.quantityTotal}"
+                                  th:class="${(item.quantityAvailable != null ? item.quantityAvailable : item.quantityTotal) > 0 ? 'badge bg-success' : 'badge bg-danger'}"></span>
                         </td>
                         <td>
                             <div class="d-flex justify-content-center gap-2">
-                                <a th:href="@{'/admin/equipments/edit/' + ${eq.id}}" class="btn btn-warning btn-sm">Sửa</a>
+                                <a th:href="@{'/admin/equipments/edit/' + ${item.id}}" class="btn btn-warning btn-sm">Sửa</a>
 
-                                <form th:action="@{'/admin/equipments/delete/' + ${eq.id}}" method="post"
+                                <form th:action="@{'/admin/equipments/delete/' + ${item.id}}" method="post"
                                       onsubmit="return confirm('Bạn chắc chắn muốn xóa thiết bị này khỏi kho?')">
                                     <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
                                 </form>
                             </div>
                         </td>
                     </tr>
-                    <tr th:if="${equipments.isEmpty()}">
+
+                    <tr th:if="${equipments == null or equipments.isEmpty()}">
                         <td colspan="5" class="text-center text-muted py-4">Chưa có thiết bị nào trong kho. Hãy thêm thiết bị ở form bên cạnh!</td>
                     </tr>
                     </tbody>

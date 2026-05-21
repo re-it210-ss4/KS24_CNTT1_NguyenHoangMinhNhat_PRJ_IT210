@@ -7,6 +7,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Controller
 @RequestMapping("/admin/equipments")
 public class EquipmentController {
@@ -17,9 +20,14 @@ public class EquipmentController {
         this.equipmentService = equipmentService;
     }
 
+    private List<Equipment> getSafeEquipments() {
+        List<Equipment> list = equipmentService.getAllEquipments();
+        return (list != null) ? list : new ArrayList<>();
+    }
+
     @GetMapping
     public String listEquipments(Model model) {
-        model.addAttribute("equipments", equipmentService.getAllEquipments());
+        model.addAttribute("equipments", getSafeEquipments());
         if (!model.containsAttribute("equipment")) {
             model.addAttribute("equipment", new Equipment());
         }
@@ -27,11 +35,12 @@ public class EquipmentController {
     }
 
     @PostMapping("/save")
-    public String saveEquipment(@ModelAttribute("equipment") Equipment equipment, RedirectAttributes ra) {
+    public String saveEquipment(@ModelAttribute("equipment") Equipment equipment, Model model, RedirectAttributes ra) {
         if (equipment.getQuantityTotal() < 0) {
-            ra.addFlashAttribute("error", "Số lượng tổng không được nhỏ hơn 0!");
-            ra.addFlashAttribute("equipment", equipment);
-            return "redirect:/admin/equipments";
+            model.addAttribute("error", "Số lượng tổng không được nhỏ hơn 0!");
+            model.addAttribute("equipment", equipment);
+            model.addAttribute("equipments", getSafeEquipments());
+            return "admin/equipment-list";
         }
         equipmentService.saveEquipment(equipment);
         ra.addFlashAttribute("success", "Lưu thông tin thiết bị thành công!");
@@ -40,9 +49,8 @@ public class EquipmentController {
 
     @GetMapping("/edit/{id}")
     public String editEquipment(@PathVariable Long id, Model model) {
-        Equipment eq = equipmentService.getEquipmentById(id);
-        model.addAttribute("equipment", eq);
-        model.addAttribute("equipments", equipmentService.getAllEquipments());
+        model.addAttribute("equipment", equipmentService.getEquipmentById(id));
+        model.addAttribute("equipments", getSafeEquipments());
         return "admin/equipment-list";
     }
 
