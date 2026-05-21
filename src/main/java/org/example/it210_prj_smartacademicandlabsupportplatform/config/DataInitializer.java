@@ -68,6 +68,20 @@ public class DataInitializer {
                 lecturer.setSpecialization("Trí tuệ nhân tạo & Kỹ thuật phần mềm");
                 userRepository.save(lecturer);
             }
+
+            String lecturerEmail2 = "giangvien2@school.edu";
+            if (userRepository.findByEmail(lecturerEmail2).isEmpty()) {
+                User lecturer2 = new User();
+                lecturer2.setEmail(lecturerEmail2);
+                lecturer2.setPassword(passwordEncoder.encode("123456"));
+                lecturer2.setRole(Role.LECTURER);
+                lecturer2.setFullName("Cô Trần Thị Mai");
+                lecturer2.setPhone("0912345678");
+                lecturer2.setDepartment(departmentRepository.findAll().get(1));
+                lecturer2.setSpecialization("Hệ thống nhúng & Vi mạch");
+                userRepository.save(lecturer2);
+                System.out.println("Đã tạo tài khoản Giảng viên 2 (tk: giangvien2@school.edu / mk: 123456)");
+            }
         };
     }
 

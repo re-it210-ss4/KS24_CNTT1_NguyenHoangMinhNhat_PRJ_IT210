@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Báo cáo Thống kê - Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-danger fw-bold">DASHBOARD THỐNG KÊ</h2>
+        <a th:href="@{/}" class="btn btn-secondary btn-sm">Quay lại Trang chủ</a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Tổng số thiết bị đang được mượn</h5>
+                    <h1 class="display-3 fw-bold" th:text="${totalIssuedItems}">0</h1>
+                    <p class="card-text">Thiết bị đang thực tế nằm ở phòng Lab.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 p-4">
+                <h5 class="fw-bold text-secondary mb-3">Top Giảng viên có lượt tư vấn nhiều nhất</h5>
+                <canvas id="lecturerChart" height="120"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var lecturersData = /*[[${topLecturers}]]*/ [];
+
+    var labels = lecturersData.map(function(l) { return l.lecturerName; });
+    var data = lecturersData.map(function(l) { return l.sessionCount; });
+
+    var ctx = document.getElementById('lecturerChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Số ca tư vấn',
+                data: data,
+                backgroundColor: 'rgba(220, 53, 69, 0.7)',
+                borderColor: 'rgba(220, 53, 69, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+        }
+    });
+    /*]]>*/
+</script>
+
+</body>
+</html>

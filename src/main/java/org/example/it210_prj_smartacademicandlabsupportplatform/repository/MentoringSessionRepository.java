@@ -25,6 +25,13 @@ public interface MentoringSessionRepository extends JpaRepository<MentoringSessi
     long countOverlappingSessions(@Param("lecturerId") Long lecturerId,
                                   @Param("start") LocalDateTime start,
                                   @Param("end") LocalDateTime end);
+
+    // Truy vấn SQL nâng cao: Lấy Top Giảng viên có nhiều lịch hẹn nhất
+    @Query("SELECT new org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.TopLecturerDTO(s.lecturer.fullName, COUNT(s.id)) " +
+            "FROM MentoringSession s " +
+            "GROUP BY s.lecturer.fullName " +
+            "ORDER BY COUNT(s.id) DESC")
+    List<org.example.it210_prj_smartacademicandlabsupportplatform.model.dto.TopLecturerDTO> findTopLecturers();
 }
 
 //phiên cố vấn ht

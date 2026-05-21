@@ -35,6 +35,7 @@
 
             <div sec:authorize="hasAnyAuthority('ADMIN', 'ROLE_ADMIN')" class="mt-4">
                 <h4 class="text-danger fw-bold">Khu vực Quản trị viên (Admin Workspace)</h4>
+                <a th:href="@{/admin/dashboard}" class="btn btn-primary btn-sm mt-auto ms-2">Xem Dashboard Thống kê</a>
                 <div class="row g-3 mt-1">
                     <div class="col-md-4">
                         <div class="card p-3 border-danger h-100">
